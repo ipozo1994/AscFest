@@ -525,6 +525,222 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
+    /* ── EDITOR DE INSPIRACIÓN ── */
+    #editor { background: var(--white); }
+
+    .editor-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 3rem;
+      align-items: start;
+      margin-top: 3rem;
+    }
+
+    .editor-canvas-wrap {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 300px;
+    }
+
+    #editorCanvas {
+      max-width: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+
+    .editor-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .ctrl-block {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.25rem;
+    }
+
+    .ctrl-block:last-child { border-bottom: none; }
+
+    .ctrl-label {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .ctrl-hint {
+      font-size: 0.78rem;
+      color: var(--mid);
+      margin-bottom: 0.75rem;
+      line-height: 1.5;
+    }
+
+    .ctrl-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .ctrl-row-lbl {
+      font-size: 0.75rem;
+      color: var(--mid);
+      min-width: 80px;
+    }
+
+    .ctrl-row input[type=range] {
+      flex: 1;
+      accent-color: var(--gold);
+    }
+
+    .ctrl-row .ctrl-val {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--dark);
+      min-width: 34px;
+      text-align: right;
+    }
+
+    .ctrl-picked {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .ctrl-picked-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      background: #ccc;
+      flex-shrink: 0;
+    }
+
+    .ctrl-picked span {
+      font-size: 0.78rem;
+      color: var(--mid);
+    }
+
+    .swatches-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 0.5rem;
+    }
+
+    .ed-swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      flex-shrink: 0;
+      transition: border-color 0.15s;
+    }
+
+    .ed-swatch:hover, .ed-swatch.active { border-color: var(--gold); }
+
+    .mode-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .mode-tab {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      cursor: pointer;
+      background: transparent;
+      color: var(--mid);
+      font-family: 'Jost', sans-serif;
+      transition: all 0.15s;
+    }
+
+    .mode-tab.active {
+      background: var(--dark);
+      color: var(--white);
+      border-color: var(--dark);
+    }
+
+    .editor-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    .ed-btn {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.55rem 1.2rem;
+      border-radius: 2px;
+      cursor: pointer;
+      font-family: 'Jost', sans-serif;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--mid);
+      transition: all 0.15s;
+    }
+
+    .ed-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    .ed-btn-primary {
+      background: var(--dark);
+      color: var(--white);
+      border-color: var(--dark);
+    }
+
+    .ed-btn-primary:hover { background: var(--gold); border-color: var(--gold); }
+
+    .ctrl-txt-input {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--dark);
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      outline: none;
+      margin-bottom: 0.6rem;
+      transition: border-color 0.2s;
+    }
+
+    .ctrl-txt-input:focus { border-color: var(--gold); }
+
+    .ctrl-color-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .ctrl-color-row label {
+      font-size: 0.75rem;
+      color: var(--mid);
+    }
+
+    @media (max-width: 768px) {
+      .editor-layout { grid-template-columns: 1fr; }
+    }
+
     /* ── RESPONSIVE ── */
     @media (max-width: 768px) {
       nav { padding: 1rem 1.5rem; }
@@ -546,6 +762,7 @@
       <li><a href="#servicios">Servicios</a></li>
       <li><a href="#como-funciona">Cómo funciona</a></li>
       <li><a href="#eventos">Eventos</a></li>
+      <li><a href="#editor">Inspiración</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
     <a href="#contacto" class="nav-cta">Cotizá ahora</a>
@@ -740,6 +957,278 @@
       </div>
     </div>
   </section>
+
+  <!-- EDITOR DE INSPIRACIÓN -->
+  <section class="section" id="editor">
+    <div class="section-inner">
+      <span class="section-label">Personalizá tu decoración</span>
+      <h2 class="section-title">Visualizá los colores<br>antes de tu evento</h2>
+      <p class="section-desc">Subí una foto de referencia y experimentá con distintos colores de globos, fondo y texto. Así llegamos a la ambientación perfecta juntos.</p>
+
+      <div class="editor-layout">
+
+        <!-- CANVAS -->
+        <div>
+          <div class="editor-canvas-wrap" id="editorWrap">
+            <div id="editorPlaceholder" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem;gap:1rem;text-align:center;">
+              <div style="width:56px;height:56px;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </div>
+              <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--dark);">Subí tu foto de referencia</p>
+              <p style="font-size:0.8rem;color:var(--mid);">JPG, PNG o WEBP</p>
+              <label style="display:inline-block;background:var(--dark);color:var(--white);font-size:0.72rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;padding:0.7rem 1.8rem;border-radius:2px;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='#B8943F'" onmouseout="this.style.background='#1A1714'">
+                Elegir imagen
+                <input type="file" accept="image/*" id="edImgInput" style="display:none">
+              </label>
+            </div>
+            <canvas id="editorCanvas" style="display:none"></canvas>
+          </div>
+          <div class="editor-actions" style="margin-top:0.75rem;">
+            <button class="ed-btn" id="edReset">Resetear</button>
+            <button class="ed-btn ed-btn-primary" id="edDownload">Descargar imagen</button>
+          </div>
+        </div>
+
+        <!-- CONTROLES -->
+        <div class="editor-controls">
+
+          <!-- Modo -->
+          <div class="ctrl-block">
+            <span class="ctrl-label">Modo de edición</span>
+            <div class="mode-tabs">
+              <button class="mode-tab active" id="tabGlobo">Globos</button>
+              <button class="mode-tab" id="tabFondo">Fondo</button>
+            </div>
+            <p class="ctrl-hint" id="edHint">Hacé clic sobre un globo en la imagen, luego elegí el color nuevo.</p>
+          </div>
+
+          <!-- Color -->
+          <div class="ctrl-block">
+            <span class="ctrl-label">Color seleccionado → nuevo</span>
+            <div class="ctrl-picked">
+              <div class="ctrl-picked-box" id="edPickedBox"></div>
+              <span>→ elegí abajo:</span>
+            </div>
+            <div class="swatches-row" id="edSwatches"></div>
+            <div class="ctrl-color-row">
+              <label>Color personalizado:</label>
+              <input type="color" id="edCustomColor" style="width:28px;height:28px;border:none;cursor:pointer;background:none;padding:0;">
+            </div>
+            <div class="ctrl-row">
+              <span class="ctrl-row-lbl">Tolerancia</span>
+              <input type="range" id="edTol" min="10" max="130" value="55" step="1">
+              <span class="ctrl-val" id="edTolV">55</span>
+            </div>
+            <div class="ctrl-row">
+              <span class="ctrl-row-lbl">Intensidad</span>
+              <input type="range" id="edBld" min="20" max="100" value="85" step="1">
+              <span class="ctrl-val" id="edBldV">85%</span>
+            </div>
+          </div>
+
+          <!-- Texto -->
+          <div class="ctrl-block">
+            <span class="ctrl-label">Texto sobre la imagen</span>
+            <input type="text" class="ctrl-txt-input" id="edTxt" placeholder='Ej: Oh Baby / Bienvenida Sofía'>
+            <div class="ctrl-color-row">
+              <label>Color del texto:</label>
+              <input type="color" id="edTxtColor" value="#ffffff" style="width:28px;height:28px;border:none;cursor:pointer;background:none;padding:0;">
+            </div>
+            <div class="ctrl-row">
+              <span class="ctrl-row-lbl">Tamaño</span>
+              <input type="range" id="edTSz" min="14" max="90" value="38" step="1">
+              <span class="ctrl-val" id="edTSzV">38px</span>
+            </div>
+            <div class="ctrl-row">
+              <span class="ctrl-row-lbl">Pos. horizontal</span>
+              <input type="range" id="edTX" min="0" max="100" value="72" step="1">
+              <span class="ctrl-val" id="edTXV">72%</span>
+            </div>
+            <div class="ctrl-row">
+              <span class="ctrl-row-lbl">Pos. vertical</span>
+              <input type="range" id="edTY" min="0" max="100" value="35" step="1">
+              <span class="ctrl-val" id="edTYV">35%</span>
+            </div>
+            <div class="ctrl-row">
+              <span class="ctrl-row-lbl">Estilo</span>
+              <select id="edTSt" style="flex:1;padding:0.4rem 0.6rem;font-size:0.8rem;font-family:'Jost',sans-serif;border:1px solid var(--border);border-radius:2px;background:var(--light);color:var(--dark);outline:none;">
+                <option value="normal">Normal</option>
+                <option value="italic" selected>Cursiva</option>
+                <option value="bold">Negrita</option>
+              </select>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+  (function(){
+    const canvas = document.getElementById('editorCanvas');
+    const ctx = canvas.getContext('2d');
+    const placeholder = document.getElementById('editorPlaceholder');
+    let origPx = null, workPx = null, picked = null, selSw = null, mode = 'globo';
+
+    const swColors = ['#C0392B','#E67E22','#F1C40F','#27AE60','#1ABC9C','#3498DB','#9B59B6','#FF69B4','#1C1C1E','#F5F0E8','#BDC3C7','#795548','#FF8A65','#80CBC4'];
+
+    const swContainer = document.getElementById('edSwatches');
+    swColors.forEach(hex => {
+      const d = document.createElement('div');
+      d.className = 'ed-swatch';
+      d.style.background = hex;
+      d.dataset.hex = hex;
+      d.addEventListener('click', function(){
+        swContainer.querySelectorAll('.ed-swatch').forEach(x => x.classList.remove('active'));
+        this.classList.add('active');
+        selSw = hex;
+        if (picked) applyReplace();
+      });
+      swContainer.appendChild(d);
+    });
+
+    document.getElementById('edCustomColor').addEventListener('input', function(){
+      swContainer.querySelectorAll('.ed-swatch').forEach(x => x.classList.remove('active'));
+      selSw = this.value;
+      if (picked) applyReplace();
+    });
+
+    document.getElementById('edImgInput').addEventListener('change', function(e){
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev){
+        const img = new Image();
+        img.onload = function(){
+          const maxW = 680, maxH = 520;
+          let w = img.width, h = img.height;
+          if (w > maxW){ h = Math.round(h * maxW / w); w = maxW; }
+          if (h > maxH){ w = Math.round(w * maxH / h); h = maxH; }
+          canvas.width = w; canvas.height = h;
+          ctx.drawImage(img, 0, 0, w, h);
+          origPx = ctx.getImageData(0, 0, w, h);
+          workPx = new ImageData(new Uint8ClampedArray(origPx.data), w, h);
+          placeholder.style.display = 'none';
+          canvas.style.display = 'block';
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    canvas.addEventListener('click', function(e){
+      const r = canvas.getBoundingClientRect();
+      const sx = canvas.width / r.width, sy = canvas.height / r.height;
+      const x = Math.round((e.clientX - r.left) * sx);
+      const y = Math.round((e.clientY - r.top) * sy);
+      const px = ctx.getImageData(x, y, 1, 1).data;
+      picked = { r: px[0], g: px[1], b: px[2] };
+      const hex = '#' + [px[0],px[1],px[2]].map(v => v.toString(16).padStart(2,'0')).join('');
+      document.getElementById('edPickedBox').style.background = hex;
+      document.getElementById('edHint').textContent = 'Color capturado. Ahora elegí el color nuevo.';
+      if (selSw) applyReplace();
+    });
+
+    ['edTol','edBld'].forEach(id => {
+      document.getElementById(id).addEventListener('input', function(){
+        document.getElementById(id + 'V').textContent = this.value + (id === 'edBld' ? '%' : '');
+        if (picked && selSw) applyReplace();
+      });
+    });
+
+    ['edTxt','edTxtColor','edTSz','edTX','edTY','edTSt'].forEach(id => {
+      document.getElementById(id).addEventListener('input', redraw);
+    });
+
+    [['edTSz','edTSzV','px'],['edTX','edTXV','%'],['edTY','edTYV','%']].forEach(([id,vid,u]) => {
+      document.getElementById(id).addEventListener('input', function(){
+        document.getElementById(vid).textContent = this.value + u;
+      });
+    });
+
+    document.getElementById('tabGlobo').addEventListener('click', function(){
+      mode = 'globo';
+      this.classList.add('active');
+      document.getElementById('tabFondo').classList.remove('active');
+      document.getElementById('edHint').textContent = 'Hacé clic sobre un globo en la imagen, luego elegí el color nuevo.';
+    });
+
+    document.getElementById('tabFondo').addEventListener('click', function(){
+      mode = 'fondo';
+      this.classList.add('active');
+      document.getElementById('tabGlobo').classList.remove('active');
+      document.getElementById('edHint').textContent = 'Hacé clic sobre el fondo de la imagen, luego elegí el color nuevo.';
+    });
+
+    function h2rgb(hex){ return { r: parseInt(hex.slice(1,3),16), g: parseInt(hex.slice(3,5),16), b: parseInt(hex.slice(5,7),16) }; }
+    function dst(r1,g1,b1,r2,g2,b2){ return Math.sqrt((r1-r2)**2+(g1-g2)**2+(b1-b2)**2); }
+    function r2hsl(r,g,b){ r/=255;g/=255;b/=255; const mx=Math.max(r,g,b),mn=Math.min(r,g,b); let h,s,l=(mx+mn)/2; if(mx===mn){h=s=0;}else{const d=mx-mn;s=l>0.5?d/(2-mx-mn):d/(mx+mn);switch(mx){case r:h=(g-b)/d+(g<b?6:0);break;case g:h=(b-r)/d+2;break;case b:h=(r-g)/d+4;break;}h/=6;} return{h,s,l}; }
+    function hsl2r(h,s,l){ let r,g,b; if(s===0){r=g=b=l;}else{const q=l<0.5?l*(1+s):l+s-l*s,p=2*l-q; function f(t){if(t<0)t+=1;if(t>1)t-=1;if(t<1/6)return p+(q-p)*6*t;if(t<.5)return q;if(t<2/3)return p+(q-p)*(2/3-t)*6;return p;} r=f(h+1/3);g=f(h);b=f(h-1/3);} return{r:Math.round(r*255),g:Math.round(g*255),b:Math.round(b*255)}; }
+
+    function applyReplace(){
+      if (!origPx || !picked || !selSw) return;
+      const tol = parseInt(document.getElementById('edTol').value);
+      const bld = parseInt(document.getElementById('edBld').value) / 100;
+      const tgt = h2rgb(selSw);
+      const tHsl = r2hsl(tgt.r, tgt.g, tgt.b);
+      const nd = new Uint8ClampedArray(origPx.data);
+      for (let i = 0; i < nd.length; i += 4){
+        const r=nd[i],g=nd[i+1],b=nd[i+2];
+        const d = dst(r,g,b,picked.r,picked.g,picked.b);
+        if (d < tol){
+          const str = bld * (1 - d/tol);
+          const oH = r2hsl(r,g,b);
+          const nH = { h: tHsl.h, s: tHsl.s*str + oH.s*(1-str), l: oH.l };
+          const nR = hsl2r(nH.h, nH.s, nH.l);
+          nd[i]   = Math.round(r*(1-str) + nR.r*str);
+          nd[i+1] = Math.round(g*(1-str) + nR.g*str);
+          nd[i+2] = Math.round(b*(1-str) + nR.b*str);
+        }
+      }
+      workPx = new ImageData(nd, origPx.width, origPx.height);
+      redraw();
+    }
+
+    function redraw(){
+      if (!workPx) return;
+      ctx.putImageData(workPx, 0, 0);
+      const txt = document.getElementById('edTxt').value.trim();
+      if (txt){
+        const sz  = parseInt(document.getElementById('edTSz').value);
+        const x   = (parseInt(document.getElementById('edTX').value)/100) * canvas.width;
+        const y   = (parseInt(document.getElementById('edTY').value)/100) * canvas.height;
+        const col = document.getElementById('edTxtColor').value;
+        const st  = document.getElementById('edTSt').value;
+        ctx.font = (st==='bold'?'bold ':(st==='italic'?'italic ':'')) + sz + 'px Cormorant Garamond, Georgia, serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = sz / 7;
+        ctx.strokeText(txt, x, y);
+        ctx.fillStyle = col;
+        ctx.fillText(txt, x, y);
+      }
+    }
+
+    document.getElementById('edReset').addEventListener('click', function(){
+      if (!origPx) return;
+      workPx = new ImageData(new Uint8ClampedArray(origPx.data), origPx.width, origPx.height);
+      ctx.putImageData(origPx, 0, 0);
+      picked = null; selSw = null;
+      document.getElementById('edPickedBox').style.background = '#ccc';
+      swContainer.querySelectorAll('.ed-swatch').forEach(s => s.classList.remove('active'));
+      document.getElementById('edTxt').value = '';
+      document.getElementById('edHint').textContent = 'Hacé clic sobre un globo en la imagen, luego elegí el color nuevo.';
+    });
+
+    document.getElementById('edDownload').addEventListener('click', function(){
+      if (!canvas.width) return;
+      const a = document.createElement('a');
+      a.download = 'decoracion-editada.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    });
+  })();
+  </script>
 
   <!-- FOOTER -->
   <footer>
